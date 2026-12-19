@@ -1,0 +1,18 @@
+{
+  "listen": "http://127.0.0.1:18761",
+  "allowedOrigins": [],
+  "maxPlayers": 24,
+  "enableSparkRoom": true,
+  "protectSeconds": 4,
+  "respawnSeconds": 3.2,
+  "chatCharacters": 128,
+  "disabledNames": [
+    "系统",
+    "管理员",
+    "北江小助手",
+    "服务器"
+  ],
+  "mutedNames": [],
+  "blockedWords": [],
+  "serveClient": false
+}

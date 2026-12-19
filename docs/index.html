@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123d38">
+<meta name="description" content="从校门出发，在广东北江中学的林荫道、教学楼与球场第一人称漫游。可单人游览或加入多人房间。">
+<title>广东北江中学 · 校园漫游</title>
+<link rel="icon" href="campus-icon.svg" type="image/svg+xml">
+<link rel="preload" href="cover.webp" as="image">
+<link rel="stylesheet" href="campus.css">
+<script src="config.js"></script>
+<script defer src="campus.js"></script>
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21c1-1 7-6.5 7-12A7 7 0 1 0 5 9c0 5.5 6 11 7 12Z"/><circle cx="12" cy="9" r="2.45"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M5 2v6m0 4v10M12 2v11m0 4v5M19 2v3m0 4v13"/><circle cx="5" cy="10" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="7" r="2"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4zm4 5q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4zm5 5 6 6m0-6-6 6"/></symbol>
+<symbol id="group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 2-6 7-6s7 2 7 6M16 5q5 3 0 6m2 4q3 1 3 5"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M10 3q1.5 8 8 10-7 1-8 9-1-8-8-9 7-2 8-10ZM19 2v6m-3-3h6"/></symbol>
+<symbol id="single" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 20c0-4 2.5-6 8-6s8 2 8 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .7-1 2m0 2.9v.15"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2zm7-2v16m6-14v16"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8m-17-1v11h5v-7h4v7h5V10"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M3 5h18v13H9l-5 3V18H3Zm4 5h10m-10 4h6"/></symbol>
+<symbol id="signal" viewBox="0 0 24 24"><path d="M5 18v-2m5 2v-6m5 6V8m5 10V4" stroke-width="2.8"/></symbol>
+</svg>
+<main id="app">
+<canvas id="campus" tabindex="-1" aria-label="第一人称校园场景"></canvas>
+<section id="lobby" aria-label="进入校园">
+<div id="cover" aria-hidden="true"><img id="coverA" src="cover.webp" alt=""><img id="coverB" alt=""></div>
+<header>
+  <div class="brand"><svg viewBox="0 0 48 44" class="mark"><path d="M2 16h44v7h-7l-6-4.1H15L9 23H2Zm2 10h9v11H4zm31 0h9v11h-9z"/><path class="flag" d="M23 14V2l12 2-10 5v5zM1 40h12l6-2h10l6 2h12v2H34l-6-2h-8l-6 2H1z"/></svg>
+    <div><strong>北江漫游</strong><small>BEIJIANG WALK</small></div>
+  </div>
+  <nav aria-label="主菜单"><span id="welcomeStatus" class="live"><i></i><span>正在检查房间</span></span>
+    <button data-act="audio" class="icon" title="静音" aria-label="静音"><svg><use href="#sound"/></svg></button>
+    <button data-act="settings" class="icon" title="设置" aria-label="设置"><svg><use href="#gear"/></svg></button>
+    <button data-act="help" class="icon" title="操作说明" aria-label="操作说明"><svg><use href="#info"/></svg></button>
+  </nav>
+</header>
+<div id="intro">
+  <div class="kicker"><span class="line"></span> 广东 · 韶关 <span class="gold">/</span> 校园数字孪生</div>
+  <h1>广东北江中学</h1>
+  <p class="motto">公诚廉毅<span></span>全实严勤</p>
+  <form id="entry" autocomplete="off">
+    <div id="rooms" role="group" aria-label="选择模式">
+      <button type="button" data-room="walk" aria-pressed="true"><svg><use href="#group"/></svg>和平漫游</button>
+      <button type="button" data-room="spark" aria-pressed="false"><svg><use href="#spark"/></svg>星光互动</button>
+      <button type="button" data-room="single" aria-pressed="false"><svg><use href="#single"/></svg>单人</button>
+    </div>
+    <p id="modeNote">与朋友一起探索校园，随时按 T 聊天。</p>
+    <label class="name"><svg><use href="#single"/></svg><input id="nickname" name="nickname" maxlength="28" placeholder="输入漫游昵称" autocomplete="off" spellcheck="false"><span id="counter">0 / 14</span></label>
+    <button id="enter" class="primary" type="submit"><span>进入校园</span><svg><use href="#arrow"/></svg></button>
+    <p id="entryError" role="alert"></p>
+  </form>
+  <div id="loading" hidden>
+    <h2 id="loadText">正在准备校园</h2><span id="percent">0%</span>
+    <progress id="progress" max="1" value="0"></progress>
+    <p id="loadNote" aria-live="polite"></p>
+    <button id="loadAction" class="primary" hidden>继续</button>
+    <button id="cancelLoad" class="plain">返回入口</button>
+  </div>
+</div>
+<footer>
+  <button class="plain" data-act="help"><kbd>W A S D</kbd> 移动 <span>·</span> 鼠标转向 <span>·</span> <kbd>M</kbd> 导览</button>
+  <div id="scenes"><span id="sceneTitle">正门</span><span id="sceneNo">01 / 04</span>
+     <button id="back" class="icon" aria-label="上一张校园画面"><svg class="reverse"><use href="#right"/></svg></button>
+     <button id="next" class="icon" aria-label="下一张校园画面"><svg><use href="#right"/></svg></button>
+  </div>
+</footer>
+</section>
+<section id="hud" hidden aria-label="漫游界面">
+  <div id="labels"></div><div id="vignette"></div>
+  <div id="northwest"><div class="chip"><svg><use href="#pin"/></svg><span id="location">学校正门</span></div>
+    <div id="vitals" class="chip" hidden><div id="hearts"></div><span id="shield"></span><span id="pulseHint"></span></div>
+  </div>
+  <div id="northeast"><button id="peers" class="chip" data-act="members"><i></i><svg><use href="#group"/></svg><span id="peerCount">0</span><span id="ping"></span></button>
+    <button class="chip hotkey" data-act="map" aria-label="校园导览"><svg><use href="#map"/></svg><kbd>M</kbd></button>
+    <button class="chip hotkey" data-act="pause" aria-label="暂停"><svg><use href="#pause"/></svg><kbd>Esc</kbd></button>
+  </div>
+  <div id="reticle"></div><div id="waveRing"></div>
+  <div id="respawn" hidden><svg><use href="#spark"/></svg><strong>星光正在凝聚</strong><span></span></div>
+  <div id="ticker" aria-live="polite"></div>
+  <section id="chat" hidden>
+    <div id="messages" role="log"></div>
+    <form id="chatForm" hidden autocomplete="off"><input id="chatInput" placeholder="发送到当前房间" aria-label="输入消息" maxlength="256" spellcheck="false"><small id="chatCount"></small><button class="icon" aria-label="发送"><svg><use href="#arrow"/></svg></button></form>
+  </section>
+  <div id="onboard" class="chip"><span><kbd>W A S D</kbd> 移动</span><span><kbd>Shift</kbd> 奔跑</span><span><kbd>Space</kbd> 跳跃</span><span class="online"><kbd>T</kbd> 聊天</span><span class="online"><kbd>Tab</kbd> 在线</span></div>
+  <div id="touch"><div id="pad"><div></div></div>
+    <button class="chip" id="tapJump">跳</button><button class="chip" id="tapRun">跑</button>
+    <button class="chip online" data-act="chat" aria-label="聊天"><svg><use href="#text"/></svg></button>
+    <button class="chip" id="tapWave" aria-label="星光"><svg><use href="#spark"/></svg></button>
+  </div>
+  <button id="capture" hidden>点击画面控制视角</button>
+  <div id="diag" hidden></div>
+</section>
+<div id="mask" hidden></div>
+<section id="roster" hidden aria-label="在线玩家"><div class="panelTitle"><div><small id="rosterMode"></small><h2>在线玩家 <span id="rosterCount"></span></h2></div>
+<button id="closeRoster" class="icon" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+<div id="rows"></div><div id="rosterNote"></div></section>
+<div id="panels" hidden>
+  <section class="panel" id="pausePanel" hidden>
+    <div class="panelTitle"><h2>漫游菜单</h2><button class="icon" data-act="close" aria-label="继续"><svg><use href="#close"/></svg></button></div>
+    <p id="pauseInfo"></p>
+    <button class="primary" data-act="resume">继续漫游<svg><use href="#arrow"/></svg></button>
+    <div class="choices">
+      <button data-act="map"><svg><use href="#map"/></svg>校园导览</button>
+      <button data-act="members" class="online"><svg><use href="#group"/></svg>在线玩家</button>
+      <button data-act="settings"><svg><use href="#gear"/></svg>画面与声音</button>
+      <button data-act="help"><svg><use href="#info"/></svg>操作说明</button>
+      <button data-act="home"><svg><use href="#home"/></svg>回到正门</button>
+      <button data-act="full"><svg><use href="#expand"/></svg>全屏切换</button>
+    </div>
+    <button data-act="exit" class="plain return">退出漫游</button>
+  </section>
+  <section class="panel" id="settingsPanel" hidden>
+    <div class="panelTitle"><h2>漫游设置</h2><button class="icon" data-act="close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <label>画面质量</label>
+    <div id="quality" class="options" role="group" aria-label="画面质量"><button>低</button><button>中</button><button>高</button><button>极高</button></div>
+    <p id="qualityHint"></p>
+    <label for="sensitivity">视角灵敏度 <output id="lookValue"></output></label><input id="sensitivity" type="range" min="15" max="185" step="5">
+    <label for="volume">音效音量 <output id="volumeValue"></output></label><input id="volume" type="range" min="0" max="100" step="5">
+    <label class="switch">行走时轻微晃动镜头<input type="checkbox" id="bob"></label>
+    <label class="switch">显示帧率和加载状态<input type="checkbox" id="debug"></label>
+    <button class="primary" data-act="close">完成<svg><use href="#check"/></svg></button>
+  </section>
+  <section class="panel" id="helpPanel" hidden>
+    <div class="panelTitle"><h2>操作说明</h2><button class="icon" data-act="close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <div class="keys"><kbd>W A S D</kbd><span>行走，移动鼠标转向</span><kbd>Shift</kbd><span>按住奔跑</span><kbd>Space</kbd><span>跳跃</span>
+    <kbd>M</kbd><span>查看地图，选择公共地标</span><kbd>T</kbd><span>打开聊天，回车发送</span><kbd>Tab</kbd><span>按住查看房间玩家和延迟</span>
+    <kbd>Esc</kbd><span>取消输入，释放鼠标或打开菜单</span></div>
+    <p>星光互动房内，单击左键向附近释放星光。每次命中消耗一颗星，耗尽后自动回到正门。光环表示重生保护。互动期间不能传送。</p>
+    <p>若浏览器不支持锁定鼠标，请按住画面拖动转向。触屏使用左侧摇杆，右侧滑动转向。建议使用支持 WebGL 2 的桌面浏览器。</p>
+    <p class="fine">基于影像重建，局部结构与坡度为推断。仅供虚拟漫游。请使用化名，避免在聊天中发送个人信息。 <a href="credits.txt" target="_blank" rel="noopener">制作与资料来源</a></p>
+  </section>
+  <section class="panel" id="mapPanel" hidden>
+    <div class="panelTitle"><h2>校园导览</h2><button class="icon" data-act="close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <div id="mapLayout"><div id="plan"><img src="campus-map.svg" alt="校园地形与建筑示意图"><div id="markers"></div><div id="here"><span></span></div></div>
+      <div id="guide"><div id="places" tabindex="0"></div><div id="bridgeLevels" hidden><p>综合楼　→　高三楼</p><div id="pairs" role="group" aria-label="连廊层数"></div></div><button id="travel" class="primary"><span>前往地标</span><svg><use href="#arrow"/></svg></button></div></div>
+    <div class="fine"><span><b></b> 当前位置 · 地形与通道为模型示意</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+  </section>
+  <section class="panel" id="connectionPanel" hidden>
+    <div class="panelTitle"><h2 id="connectionTitle">房间连接已中断</h2></div><p id="reason"></p>
+    <button id="rejoin" class="primary">重新连接<svg><use href="#arrow"/></svg></button>
+    <button id="playAlone" class="plain return">转为单人漫游</button>
+    <button class="plain return" data-act="exit">返回入口</button>
+  </section>
+</div>
+<div id="toast" role="status" hidden></div>
+<noscript>需要启用 JavaScript 和 WebGL 2 才能进入校园。</noscript>
+</main>
+</body></html>

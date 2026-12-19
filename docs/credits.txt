@@ -1,0 +1,12 @@
+广东北江中学 · 校园漫游 | 非官方校园空间重建预览
+建筑与材质依据委托人提供的校园影像和现场更正。场地高程与遮挡区域含推断，请勿用于测绘、工程或应急指引。
+地图与轮廓 © OpenStreetMap contributors · ODbL
+https://www.openstreetmap.org/copyright
+https://www.openstreetmap.org/way/1037585299
+卫星影像仅作位置核对。Esri World Imagery
+https://server.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer
+地形参考 Mapzen terrain tiles · N24E113
+环境光、路面、混凝土部分素材来自 Poly Haven（CC0）
+Kloofendal 48d Partly Cloudy Pure Sky / Asphalt Floor / Concrete Wall 004
+https://polyhaven.com/license
+本预览仅供本地查看，正式公开前须复核图片、文字、地图数据授权和隐私。

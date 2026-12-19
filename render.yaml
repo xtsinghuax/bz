@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: beijiang-walk
+    runtime: docker
+    plan: free
+    rootDir: Server
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: BJ_SITE_ORIGIN
+        sync: false

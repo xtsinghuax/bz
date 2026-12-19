@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+*.log
+.DS_Store
+Thumbs.db
+.env*
+*.key
+*.pfx
+*.pem
+.vs/
